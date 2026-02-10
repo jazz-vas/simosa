@@ -10,7 +10,7 @@ import java.util.Optional;
 @Repository
 public interface EventLogRepository extends JpaRepository<TblEventLog, Long> {
 
-    Optional<TblEventLog> findByUserIdAndEventTypeAndStatus(Long userId, String eventType, String status);
+    Optional<TblEventLog> findByUsernameAndEventTypeAndStatus(String username, String eventType, String status);
 
     List<TblEventLog> findByStatus(String status);
 }

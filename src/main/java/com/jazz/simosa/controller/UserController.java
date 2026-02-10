@@ -34,9 +34,8 @@ public class UserController {
     })
     public ResponseEntity<ApiResponse<String>> signUp(@RequestBody ApiRequest<SignUpCommand> request) {
         SignUpCommand originalCommand = request.getData();
-        // Generate userId if not provided
-        Long userId = originalCommand.getUserId() != null ? originalCommand.getUserId() : Math.abs(java.util.UUID.randomUUID().getMostSignificantBits());
-        SignUpCommand command = new SignUpCommand(userId, originalCommand.getUsername(), originalCommand.getEmail(), originalCommand.getPassword());
+        // UserId is auto-generated in the handler
+        SignUpCommand command = new SignUpCommand(originalCommand.getUsername(), originalCommand.getEmail(), originalCommand.getPassword());
         signUpCommandHandler.handle(command);
         ApiResponse<String> response = new ApiResponse<>(request.getChannel(), "User signed up successfully");
         return ResponseEntity.ok(response);

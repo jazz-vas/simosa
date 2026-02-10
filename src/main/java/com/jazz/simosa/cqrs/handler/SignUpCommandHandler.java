@@ -32,14 +32,14 @@ public class SignUpCommandHandler {
             throw new IllegalArgumentException("User already exists");
         }
 
-        // Check if event is already in queue
-        if (eventLogRepository.findByUserIdAndEventTypeAndStatus(command.getUserId(), "USER_SIGNED_UP", "PENDING").isPresent() ||
-            eventLogRepository.findByUserIdAndEventTypeAndStatus(command.getUserId(), "USER_SIGNED_UP", "PROCESSED").isPresent()) {
+        // Check if event is already in queue using username
+        if (eventLogRepository.findByUsernameAndEventTypeAndStatus(command.getUsername(), "USER_SIGNED_UP", "PENDING").isPresent() ||
+            eventLogRepository.findByUsernameAndEventTypeAndStatus(command.getUsername(), "USER_SIGNED_UP", "PROCESSED").isPresent()) {
             throw new IllegalArgumentException("Event already exists in queue for this user");
         }
 
-        // Serialize event data (without eventId yet)
-        UserSignedUpEvent tempEvent = new UserSignedUpEvent(null, command.getUserId(), command.getUsername(), command.getEmail(), command.getPassword());
+        // Serialize event data (without eventId)
+        UserSignedUpEvent tempEvent = new UserSignedUpEvent(null, command.getUsername(), command.getEmail(), command.getPassword());
         String eventData;
         try {
             eventData = objectMapper.writeValueAsString(tempEvent);
@@ -48,12 +48,12 @@ public class SignUpCommandHandler {
         }
 
         // Log event to database first to get the auto-generated ID
-        TblEventLog eventLog = new TblEventLog("USER_SIGNED_UP", command.getUserId(), eventData);
+        TblEventLog eventLog = new TblEventLog("USER_SIGNED_UP", command.getUsername(), eventData);
         eventLog = eventLogRepository.save(eventLog);
         Long eventId = eventLog.getEventId();
 
         // Create event with the generated eventId
-        UserSignedUpEvent event = new UserSignedUpEvent(eventId, command.getUserId(), command.getUsername(), command.getEmail(), command.getPassword());
+        UserSignedUpEvent event = new UserSignedUpEvent(eventId, command.getUsername(), command.getEmail(), command.getPassword());
 
         // Update the event data with the correct eventId
         try {

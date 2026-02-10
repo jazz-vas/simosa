@@ -4,7 +4,6 @@ import java.time.LocalDateTime;
 
 public class UserSignedUpEvent {
     private Long eventId;
-    private Long userId;
     private String username;
     private String email;
     private String password;
@@ -13,9 +12,8 @@ public class UserSignedUpEvent {
     public UserSignedUpEvent() {
     }
 
-    public UserSignedUpEvent(Long eventId, Long userId, String username, String email, String password) {
+    public UserSignedUpEvent(Long eventId, String username, String email, String password) {
         this.eventId = eventId;
-        this.userId = userId;
         this.username = username;
         this.email = email;
         this.password = password;
@@ -24,7 +22,6 @@ public class UserSignedUpEvent {
 
     // Getters
     public Long getEventId() { return eventId; }
-    public Long getUserId() { return userId; }
     public String getUsername() { return username; }
     public String getEmail() { return email; }
     public String getPassword() { return password; }

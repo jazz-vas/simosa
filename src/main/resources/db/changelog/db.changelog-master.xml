@@ -36,7 +36,7 @@
             <column name="event_type" type="VARCHAR(100)">
                 <constraints nullable="false"/>
             </column>
-            <column name="user_id" type="BIGINT">
+            <column name="username" type="VARCHAR(50)">
                 <constraints nullable="false"/>
             </column>
             <column name="event_data" type="TEXT">
@@ -52,8 +52,8 @@
                 <constraints nullable="true"/>
             </column>
         </createTable>
-        <createIndex indexName="idx_event_log_user_status" tableName="tbl_event_log">
-            <column name="user_id"/>
+        <createIndex indexName="idx_event_log_username_status" tableName="tbl_event_log">
+            <column name="username"/>
             <column name="status"/>
         </createIndex>
     </changeSet>

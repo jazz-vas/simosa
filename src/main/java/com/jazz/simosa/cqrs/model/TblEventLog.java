@@ -15,8 +15,8 @@ public class TblEventLog {
     @Column(name = "event_type", nullable = false)
     private String eventType;
 
-    @Column(name = "user_id", nullable = false)
-    private Long userId;
+    @Column(name = "username", nullable = false)
+    private String username;
 
     @Column(name = "event_data", nullable = false, columnDefinition = "TEXT")
     private String eventData;
@@ -33,9 +33,9 @@ public class TblEventLog {
     // Constructors
     public TblEventLog() {}
 
-    public TblEventLog(String eventType, Long userId, String eventData) {
+    public TblEventLog(String eventType, String username, String eventData) {
         this.eventType = eventType;
-        this.userId = userId;
+        this.username = username;
         this.eventData = eventData;
         this.createdAt = LocalDateTime.now();
     }
@@ -57,12 +57,12 @@ public class TblEventLog {
         this.eventType = eventType;
     }
 
-    public Long getUserId() {
-        return userId;
+    public String getUsername() {
+        return username;
     }
 
-    public void setUserId(Long userId) {
-        this.userId = userId;
+    public void setUsername(String username) {
+        this.username = username;
     }
 
     public String getEventData() {
