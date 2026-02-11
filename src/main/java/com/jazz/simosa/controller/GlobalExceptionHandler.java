@@ -49,6 +49,13 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
     }
 
+    @ExceptionHandler(EventPublishFailedException.class)
+    public ResponseEntity<ApiResponse<String>> EventPublishFailedException(EventPublishFailedException ex, WebRequest request) {
+        logger.error("Kafka event publish failed.", ex);
+        ApiResponse<String> response = new ApiResponse<>("error", ex.getMessage());
+        return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+
     @ExceptionHandler(RecordNotUpdatedException.class)
     public ResponseEntity<ApiResponse<String>> handleRecordNotUpdatedException(RecordNotUpdatedException ex, WebRequest request) {
         logger.error("Record not updated: ", ex);
